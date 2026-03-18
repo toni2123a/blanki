@@ -1,0 +1,18 @@
+{
+    auto_https off
+    admin off
+}
+
+:80 {
+    encode zstd gzip
+    root * /srv
+
+    handle /api/* {
+        reverse_proxy api:3000
+    }
+
+    handle {
+        try_files {path} {path}/ /index.html
+        file_server
+    }
+}
